@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Contact</title>
+  <meta name="description" content="Your Name — Portfolio, blog and business card">
+  <link rel="icon" type="image/png" href="assets/img/davinci512x512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="contact" data-title="nav.contact">
+  <a class="skip-link" href="#main" data-i18n="general.skip">Skip to content</a>
+  <header class="topbar" id="topbar" data-chrome="header"></header>
+
+  <main id="main" class="main">
+    <header class="page-banner reveal">
+      <div class="container">
+        <p class="page-banner__kicker" data-i18n="hero.kicker">City, Country</p>
+        <h1 class="page-banner__title" data-i18n="nav.contact">Contact</h1>
+        <p class="page-banner__lead" data-i18n="contact.lead">Let’s talk about a project, a role, or anything in between.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <aside class="reveal">
+          <p class="eyebrow" data-i18n="contact.details_title">Details</p>
+          <ul class="info-list">
+            <li><svg class="icon" data-icon="pin"></svg><span data-i18n="contact.location">City, Country</span></li>
+            <li><svg class="icon" data-icon="mail"></svg><a href="mailto:name@example.com" data-site="email" data-site-href="email">name@example.com</a></li>
+            <li><svg class="icon" data-icon="phone"></svg><a href="tel:+0000000000" data-site="phone" data-site-href="phone">+00 00 000 00 00</a></li>
+          </ul>
+          <h2 class="site-footer__heading" style="margin-top:2rem" data-i18n="contact.social_title">Find me online</h2>
+          <ul class="social" data-social></ul>
+        </aside>
+
+        <div class="reveal">
+          <h2 class="display" data-i18n="contact.form_title">Send a message</h2>
+          <p class="alert" data-form-alert role="status" hidden></p>
+          <form class="form" data-contact-form novalidate>
+            <div class="field">
+              <label for="f-name" data-i18n="contact.form_name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="contact.form_email">Your email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="f-subject" data-i18n="contact.form_subject">Subject</label>
+              <input id="f-subject" name="subject" type="text" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="f-message" data-i18n="contact.form_message">Message</label>
+              <textarea id="f-message" name="message" required></textarea>
+              <span class="field__error"></span>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="submit"><span data-i18n="contact.form_send">Send message</span> <svg class="icon" data-icon="send"></svg></button>
+            </div>
+            <p class="form__note" data-i18n="contact.form_note">Sending opens your own email app with the message filled in. Nothing is stored on this site.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-chrome="footer"></footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+(function () {
+  "use strict";
+
+  var SITE = window.SITE;
+  var ICONS = window.ICONS;
+  var lang = window.CURRENT_LANG || SITE.defaultLang;
+  var dict = window.I18N[lang] || window.I18N.en;
+  var root = document.documentElement;
+  var body = document.body;
+  var pageId = body.getAttribute("data-page") || "home";
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  function t(key, vars) {
+    var s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key]
+      : (window.I18N.en[key] !== undefined ? window.I18N.en[key] : key);
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+    return s;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function icon(name, cls) {
+    return '<svg class="' + (cls || "icon") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || "") + "</svg>";
+  }
+
+  function isActive(item) {
+    if (item.id === pageId) return true;
+    return (item.children || []).some(function (c) { return c.id === pageId; });
+  }
+
+  function socialLinks() {
+    return SITE.social.map(function (s) {
+      var ext = s.url.indexOf("mailto:") === 0 || s.url === "#" ? "" : ' target="_blank" rel="noopener noreferrer"';
+      return '<li><a class="social__link" href="' + esc(s.url) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '"' + ext + ">" + icon(s.icon) + "</a></li>";
+    }).join("");
+  }
+
+  function renderHeader() {
+    var bar = $("[data-chrome='header']");
+    if (!bar) return;
+
+    var nav = SITE.nav.map(function (item) {
+      var kids = item.children && item.children.length;
+      var html = '<li class="mainnav__item' + (kids ? " has-children" : "") + '">' +
+        '<a class="mainnav__link' + (isActive(item) ? " is-active" : "") + '" href="' + item.href + '"' + (kids ? ' aria-haspopup="true"' : "") + ">" +
+        esc(t(item.label)) + (kids ? '<span class="caret" aria-hidden="true"></span>' : "") + "</a>";
+      if (kids) {
+        html += '<ul class="submenu">' + item.children.map(function (c) {
+          return '<li><a class="submenu__link' + (c.id === pageId ? " is-active" : "") + '" href="' + c.href + '">' + esc(t(c.label)) + "</a></li>";
+        }).join("") + "</ul>";
+      }
+      return html + "</li>";
+    }).join("");
+
+    var langs = Object.keys(SITE.languages).map(function (code) {
+      var m = SITE.languages[code];
+      return '<li><a class="lang__item' + (code === lang ? " is-active" : "") + '" href="?lang=' + code + '" hreflang="' + code + '" lang="' + code + '">' +
+        '<span class="lang__code">' + m.short + '</span><span class="lang__label">' + esc(m.label) + "</span></a></li>";
+    }).join("");
+
+    bar.innerHTML =
+      '<div class="container topbar__inner">' +
+        '<a class="brand" href="index.html" aria-label="' + esc(SITE.name + " — " + t("nav.home")) + '">' +
+          '<span class="brand__mark" aria-hidden="true">' + icon("cog") + "</span>" +
+          '<span class="brand__name">' + esc(SITE.name) + "</span>" +
+        "</a>" +
+        '<nav class="mainnav" id="mainnav" aria-label="Primary">' +
+          '<button class="nav-close" type="button" data-nav-close aria-label="' + esc(t("general.close")) + '">' + icon("close") + "</button>" +
+          '<ul class="mainnav__list">' + nav + "</ul>" +
+        "</nav>" +
+        '<div class="tools">' +
+          '<div class="lang" data-lang>' +
+            '<button class="lang__btn" type="button" data-lang-toggle aria-haspopup="true" aria-expanded="false" aria-label="' + esc(t("general.language")) + '">' +
+              icon("globe", "icon icon--sm") + "<span>" + SITE.languages[lang].short + "</span></button>" +
+            '<ul class="lang__menu">' + langs + "</ul>" +
+          "</div>" +
+          '<button class="theme-toggle" type="button" data-theme-toggle aria-label="' + esc(t("general.theme")) + '" title="' + esc(t("general.theme")) + '">' +
+            icon("sun", "icon icon--sun") + icon("moon", "icon icon--moon") + "</button>" +
+          '<button class="nav-toggle" type="button" data-nav-toggle aria-controls="mainnav" aria-expanded="false" aria-label="' + esc(t("general.menu")) + '">' + icon("menu") + "</button>" +
+        "</div>" +
+      "</div>";
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("data-nav-close", "");
+    backdrop.hidden = true;
+    bar.insertAdjacentElement("afterend", backdrop);
+  }
+
+  function renderFooter() {
+    var foot = $("[data-chrome='footer']");
+    if (!foot) return;
+    var links = SITE.nav.map(function (item) {
+      return '<li><a href="' + item.href + '">' + esc(t(item.label)) + "</a></li>";
+    }).join("");
+
+    foot.innerHTML =
+      '<div class="container site-footer__grid">' +
+        '<div class="site-footer__brand">' +
+          '<p class="site-footer__name">' + esc(SITE.name) + "</p>" +
+          '<p class="site-footer__tagline">' + esc(t("footer.tagline")) + "</p>" +
+        "</div>" +
+        '<nav class="site-footer__col" aria-label="Footer">' +
+          '<h2 class="site-footer__heading">' + esc(t("footer.nav_title")) + "</h2><ul>" + links + "</ul>" +
+        "</nav>" +
+        '<div class="site-footer__col">' +
+          '<h2 class="site-footer__heading">' + esc(t("footer.contact_title")) + "</h2>" +
+          '<ul class="site-footer__contact">' +
+            "<li>" + icon("pin", "icon icon--sm") + "<span>" + esc(t("footer.location")) + "</span></li>" +
+            "<li>" + icon("mail", "icon icon--sm") + '<a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + "</a></li>" +
+            "<li>" + icon("phone", "icon icon--sm") + '<a href="tel:' + esc(SITE.phoneHref) + '">' + esc(SITE.phone) + "</a></li>" +
+          "</ul>" +
+        "</div>" +
+        '<div class="site-footer__col">' +
+          '<h2 class="site-footer__heading">' + esc(t("footer.follow")) + '</h2><ul class="social">' + socialLinks() + "</ul>" +
+        "</div>" +
+      "</div>" +
+      '<div class="site-footer__bottom"><div class="container site-footer__bottom-inner">' +
+        "<p>" + esc(t("footer.copy", { year: new Date().getFullYear(), name: SITE.name })) + "</p>" +
+        '<p class="site-footer__built">' + esc(t("footer.built")) + "</p>" +
+      "</div></div>";
+
+    var top = document.createElement("button");
+    top.className = "to-top";
+    top.id = "toTop";
+    top.type = "button";
+    top.setAttribute("aria-label", t("general.back_top"));
+    top.title = t("general.back_top");
+    top.innerHTML = icon("arrow-up");
+    foot.insertAdjacentElement("afterend", top);
+  }
+
+  function applyContent() {
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+    $$("[data-site]").forEach(function (el) { el.textContent = SITE[el.getAttribute("data-site")]; });
+    $$("[data-site-href]").forEach(function (el) {
+      var k = el.getAttribute("data-site-href");
+      el.setAttribute("href", (k === "email" ? "mailto:" + SITE.email : "tel:" + SITE.phoneHref));
+    });
+    $$("[data-social]").forEach(function (el) { el.innerHTML = socialLinks(); });
+    $$("svg[data-icon]").forEach(function (el) {
+      el.setAttribute("viewBox", "0 0 24 24");
+      el.setAttribute("aria-hidden", "true");
+      el.setAttribute("focusable", "false");
+      el.innerHTML = ICONS[el.getAttribute("data-icon")] || "";
+    });
+
+    var titleKey = body.getAttribute("data-title");
+    document.title = SITE.name + " — " + t(titleKey || "nav.home");
+    var desc = $("meta[name='description']");
+    if (desc) desc.setAttribute("content", SITE.name + " — " + t("meta.tagline"));
+  }
+
+  function initTheme() {
+    var btn = $("[data-theme-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+
+  function initLangMenu() {
+    var wrap = $("[data-lang]");
+    if (!wrap) return;
+    var btn = $("[data-lang-toggle]", wrap);
+    function close() { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); }
+    function open() { wrap.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains("is-open")) close(); else open();
+    });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
+  function initNav() {
+    var openBtn = $("[data-nav-toggle]");
+    if (!openBtn) return;
+    function setOpen(state) {
+      body.classList.toggle("nav-open", state);
+      openBtn.setAttribute("aria-expanded", state ? "true" : "false");
+      var backdrop = $(".nav-backdrop");
+      if (backdrop) backdrop.hidden = false;
+    }
+    openBtn.addEventListener("click", function () { setOpen(!body.classList.contains("nav-open")); });
+    $$("[data-nav-close]").forEach(function (el) { el.addEventListener("click", function () { setOpen(false); }); });
+    $$(".mainnav a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  }
+
+  function initScrollChrome() {
+    var bar = $("#topbar");
+    var toTop = $("#toTop");
+    function onScroll() {
+      var y = window.pageYOffset || root.scrollTop;
+      if (bar) bar.classList.toggle("is-scrolled", y > 8);
+      if (toTop) toTop.classList.toggle("is-visible", y > 400);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
+  function initReveal() {
+    var items = $$(".reveal");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  function initLightbox() {
+    var items = $$(".gallery__item");
+    if (!items.length) return;
+
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.innerHTML =
+      '<button class="lightbox__close" type="button" aria-label="' + esc(t("general.close")) + '">' + icon("close") + "</button>" +
+      '<figure style="margin:0"><img alt=""><figcaption class="lightbox__cap"></figcaption></figure>';
+    body.appendChild(box);
+    var bImg = $("img", box), bCap = $(".lightbox__cap", box), bClose = $(".lightbox__close", box);
+
+    function open(item) {
+      var img = $("img", item);
+      var capEl = $(".gallery__cap", item);
+      var src = item.getAttribute("data-full") || (img && img.getAttribute("src"));
+      if (!src) return;
+      var cap = (capEl && capEl.textContent.trim()) || (img && img.alt) || "";
+      bImg.src = src;
+      bImg.alt = cap;
+      bCap.textContent = cap;
+      box.classList.add("is-open");
+      body.style.overflow = "hidden";
+      bClose.focus();
+    }
+    function close() { box.classList.remove("is-open"); bImg.removeAttribute("src"); body.style.overflow = ""; }
+
+    items.forEach(function (item) {
+      if (!$("img", item)) return;
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.addEventListener("click", function () { open(item); });
+      item.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(item); }
+      });
+    });
+    bClose.addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
+  function initContactForm() {
+    var form = $("[data-contact-form]");
+    if (!form) return;
+    var alertBox = $("[data-form-alert]");
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setError(field, msg) {
+      var wrap = field.closest(".field");
+      wrap.classList.toggle("field--error", !!msg);
+      $(".field__error", wrap).textContent = msg || "";
+    }
+    function showAlert(kind, msg) {
+      alertBox.hidden = false;
+      alertBox.className = "alert alert--" + kind;
+      alertBox.textContent = msg;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var ok = true;
+      ["name", "email", "subject", "message"].forEach(function (n) {
+        var v = f[n].value.trim();
+        var msg = "";
+        if (!v) msg = t("contact.form_required");
+        else if (n === "email" && !emailRe.test(v)) msg = t("contact.form_email_invalid");
+        setError(f[n], msg);
+        if (msg) ok = false;
+      });
+      if (!ok) { showAlert("err", t("contact.form_error")); return; }
+
+      var bodyText = "Name: " + f.name.value.trim() + "\nEmail: " + f.email.value.trim() + "\n\n" + f.message.value.trim();
+      window.location.href = "mailto:" + SITE.email +
+        "?subject=" + encodeURIComponent("[Website] " + f.subject.value.trim()) +
+        "&body=" + encodeURIComponent(bodyText);
+      showAlert("ok", t("contact.form_success"));
+      form.reset();
+    });
+  }
+
+  function initDeterrents() {
+    $$("img").forEach(function (im) {
+      im.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      im.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      im.setAttribute("draggable", "false");
+    });
+  }
+
+  renderHeader();
+  renderFooter();
+  applyContent();
+  initTheme();
+  initLangMenu();
+  initNav();
+  initScrollChrome();
+  initReveal();
+  initLightbox();
+  initContactForm();
+  initDeterrents();
+})();

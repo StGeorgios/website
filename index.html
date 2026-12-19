@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Home</title>
+  <meta name="description" content="Your Name — Portfolio, blog and business card">
+  <link rel="icon" type="image/png" href="assets/img/davinci512x512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="home" data-title="nav.home">
+  <a class="skip-link" href="#main" data-i18n="general.skip">Skip to content</a>
+  <header class="topbar" id="topbar" data-chrome="header"></header>
+
+  <main id="main" class="main">
+    <section class="hero">
+      <div class="hero__decor" aria-hidden="true">
+        <span class="gear gear--1"><svg class="icon" data-icon="cog"></svg></span>
+        <span class="gear gear--2"><svg class="icon" data-icon="cog"></svg></span>
+        <span class="gear gear--3"><svg class="icon" data-icon="cog"></svg></span>
+        <span class="cloud cloud--1"></span>
+        <span class="cloud cloud--2"></span>
+        <span class="jet"><svg class="icon" data-icon="jet"></svg></span>
+      </div>
+      <div class="container">
+        <div class="hero__inner reveal">
+          <p class="eyebrow" data-i18n="hero.kicker">City, Country</p>
+          <h1 class="hero__title" data-site="name">Your Name</h1>
+          <p class="hero__role" data-i18n="hero.role">Your professional title</p>
+          <p class="hero__tagline" data-i18n="hero.tagline">A short introduction goes here: one or two sentences about what you do, what drives you and what visitors will find on this site.</p>
+          <div class="hero__cta">
+            <a class="btn" href="projects.html"><span data-i18n="hero.cta_work">View my work</span> <svg class="icon" data-icon="arrow-right"></svg></a>
+            <a class="btn btn--ghost" href="contact.html" data-i18n="hero.cta_contact">Get in touch</a>
+          </div>
+          <div class="facts">
+            <div class="fact"><div class="fact__num">3</div><div class="fact__label" data-i18n="home.fact_disciplines">Disciplines</div></div>
+            <div class="fact"><div class="fact__num">4</div><div class="fact__label" data-i18n="home.fact_languages">Languages</div></div>
+            <div class="fact"><div class="fact__num" data-i18n="home.fact_base_value">City</div><div class="fact__label" data-i18n="home.fact_base">Based in</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow" data-i18n="home.pillars_title">What I do</p>
+          <h2 class="display" data-i18n="home.pillars_title">What I do</h2>
+        </div>
+        <div class="grid grid--3 reveal--stagger reveal">
+          <article class="card pillar">
+            <div class="card__icon"><svg class="icon" data-icon="cog"></svg></div>
+            <h3 class="card__title" data-i18n="home.pillar_eng_title">Engineering</h3>
+            <p class="card__text" data-i18n="home.pillar_eng_text">Placeholder text describing your engineering focus, methods and favourite tools.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card__icon"><svg class="icon" data-icon="code"></svg></div>
+            <h3 class="card__title" data-i18n="home.pillar_code_title">Software</h3>
+            <p class="card__text" data-i18n="home.pillar_code_text">Placeholder text describing the languages and tools you use and the kind of software you build.</p>
+          </article>
+          <article class="card pillar">
+            <div class="card__icon"><svg class="icon" data-icon="compass"></svg></div>
+            <h3 class="card__title" data-i18n="home.pillar_craft_title">Craft &amp; Art</h3>
+            <p class="card__text" data-i18n="home.pillar_craft_text">Placeholder text about the creative work and hobbies that balance the technical side.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split reveal">
+        <div class="split__media"><img src="assets/img/placeholder.svg" alt="Image placeholder" data-i18n-alt="ph.image" loading="lazy"></div>
+        <div class="split__body">
+          <p class="eyebrow" data-i18n="nav.about">About</p>
+          <h2 class="display" data-i18n="home.about_title">A short headline about you</h2>
+          <p class="lead" data-i18n="home.about_text">Placeholder paragraph for a brief personal introduction. Replace it with a few sentences that give visitors a sense of who you are.</p>
+          <a class="btn btn--ghost" href="about.html"><span data-i18n="home.about_link">More about me</span> <svg class="icon" data-icon="arrow-right"></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow" data-i18n="home.featured_title">Selected work</p>
+          <h2 class="display" data-i18n="home.featured_title">Selected work</h2>
+          <p class="lead" data-i18n="home.featured_text">A few highlighted projects will appear here.</p>
+        </div>
+        <div class="grid grid--3 reveal--stagger reveal">
+        <a class="card card--link" href="engineering.html">
+          <div class="card__icon"><svg class="icon" data-icon="cog"></svg></div>
+          <h3 class="card__title" data-i18n="projects.eng_card_title">Engineering</h3>
+          <p class="card__text" data-i18n="projects.eng_card_text">Placeholder summary of engineering projects.</p>
+          <span class="card__more"><span data-i18n="projects.card_view">Explore</span> <svg class="icon" data-icon="arrow-right"></svg></span>
+        </a>
+        <a class="card card--link" href="programming.html">
+          <div class="card__icon"><svg class="icon" data-icon="code"></svg></div>
+          <h3 class="card__title" data-i18n="projects.code_card_title">Software</h3>
+          <p class="card__text" data-i18n="projects.code_card_text">Placeholder summary of software projects.</p>
+          <span class="card__more"><span data-i18n="projects.card_view">Explore</span> <svg class="icon" data-icon="arrow-right"></svg></span>
+        </a>
+        <a class="card card--link" href="drawings.html">
+          <div class="card__icon"><svg class="icon" data-icon="palette"></svg></div>
+          <h3 class="card__title" data-i18n="projects.creative_card_title">Creative</h3>
+          <p class="card__text" data-i18n="projects.creative_card_text">Placeholder summary of creative work.</p>
+          <span class="card__more"><span data-i18n="projects.card_view">Explore</span> <svg class="icon" data-icon="arrow-right"></svg></span>
+        </a>
+        </div>
+        <div class="btn-row" style="margin-top:2rem;justify-content:center">
+          <a class="btn" href="projects.html"><span data-i18n="home.featured_link">See all projects</span> <svg class="icon" data-icon="arrow-right"></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <h2 data-i18n="home.cta_title">Let’s build something</h2>
+          <p class="lead" data-i18n="home.cta_text">Have a project, a role or an idea worth discussing? I would love to hear about it.</p>
+          <a class="btn" href="contact.html"><span data-i18n="home.cta_button">Start a conversation</span> <svg class="icon" data-icon="send"></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-chrome="footer"></footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

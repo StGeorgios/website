@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var SITE_ROOT = "auto";
+      if (location.protocol.indexOf("http") !== 0) return;
+      var base = SITE_ROOT;
+      if (base === "auto") {
+        var seg = location.pathname.split("/")[1];
+        base = /\.github\.io$/.test(location.hostname) && seg && seg.indexOf(".") === -1 ? "/" + seg + "/" : "/";
+      }
+      var b = document.createElement("base");
+      b.href = base;
+      document.head.appendChild(b);
+    })();
+  </script>
+  <title>Your Name — Page not found</title>
+  <meta name="description" content="Your Name — Portfolio, blog and business card">
+  <link rel="icon" type="image/png" href="assets/img/davinci512x512.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="404" data-title="e404.title">
+  <a class="skip-link" href="#main" data-i18n="general.skip">Skip to content</a>
+  <header class="topbar" id="topbar" data-chrome="header"></header>
+
+  <main id="main" class="main">
+    <section class="section" style="text-align:center">
+      <div class="container">
+        <span class="gear" style="position:static;display:inline-block;width:90px;opacity:.5;margin-bottom:1rem"><svg class="icon" data-icon="cog"></svg></span>
+        <p class="eyebrow" style="justify-content:center">404</p>
+        <h1 class="display" style="font-size:clamp(2.4rem,7vw,4rem)" data-i18n="e404.title">Page not found</h1>
+        <p class="lead" style="margin:1rem auto 2rem" data-i18n="e404.text">The page you are looking for has wandered off the blueprint.</p>
+        <a class="btn" href="index.html"><svg class="icon" data-icon="arrow-right"></svg> <span data-i18n="e404.home">Back home</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-chrome="footer"></footer>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
