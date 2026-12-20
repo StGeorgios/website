@@ -1,8 +1,8 @@
-# Personal website (static version)
+# Georgios Stefanidis, personal website (static version)
 
 A multilingual personal portfolio, blog and business card built with plain **HTML, CSS and JavaScript**. There is no server code and no build step, so the folder can be published as is on GitHub Pages.
 
-All names, contact details, texts and images are placeholders for now.
+The site belongs to Georgios Stefanidis. Contact details, texts and images are placeholders for now.
 
 ## Features
 

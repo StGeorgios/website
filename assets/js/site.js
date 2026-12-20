@@ -1,5 +1,5 @@
 window.SITE = {
-  name: "Your Name",
+  name: "Georgios Stefanidis",
   email: "name@example.com",
   phone: "+00 00 000 00 00",
   phoneHref: "+0000000000",
