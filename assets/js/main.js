@@ -41,6 +41,11 @@
     }).join("");
   }
 
+  // Absolute path keeps the visitor on the current page, also on 404.html where a <base> tag is set.
+  function langHref(code) {
+    return window.location.pathname + "?lang=" + code + window.location.hash;
+  }
+
   function renderHeader() {
     var bar = $("[data-chrome='header']");
     if (!bar) return;
@@ -60,7 +65,7 @@
 
     var langs = Object.keys(SITE.languages).map(function (code) {
       var m = SITE.languages[code];
-      return '<li><a class="lang__item' + (code === lang ? " is-active" : "") + '" href="?lang=' + code + '" hreflang="' + code + '" lang="' + code + '">' +
+      return '<li><a class="lang__item' + (code === lang ? " is-active" : "") + '" href="' + esc(langHref(code)) + '" hreflang="' + code + '" lang="' + code + '">' +
         '<span class="lang__code">' + m.short + '</span><span class="lang__label">' + esc(m.label) + "</span></a></li>";
     }).join("");
 
@@ -89,7 +94,7 @@
     var backdrop = document.createElement("div");
     backdrop.className = "nav-backdrop";
     backdrop.setAttribute("data-nav-close", "");
-    backdrop.hidden = true;
+    backdrop.setAttribute("aria-hidden", "true");
     bar.insertAdjacentElement("afterend", backdrop);
   }
 
@@ -184,17 +189,78 @@
 
   function initNav() {
     var openBtn = $("[data-nav-toggle]");
-    if (!openBtn) return;
-    function setOpen(state) {
+    var nav = $("#mainnav");
+    if (!openBtn || !nav) return;
+    var mobile = window.matchMedia("(max-width: 900px)");
+    var touch = window.matchMedia("(hover: none)");
+    var parents = $$(".mainnav .has-children");
+    nav.setAttribute("tabindex", "-1");
+
+    function isOpen() { return body.classList.contains("nav-open"); }
+    function setOpen(state, restoreFocus) {
       body.classList.toggle("nav-open", state);
+      root.classList.toggle("nav-lock", state);
       openBtn.setAttribute("aria-expanded", state ? "true" : "false");
-      var backdrop = $(".nav-backdrop");
-      if (backdrop) backdrop.hidden = false;
+      if (state) {
+        nav.focus({ preventScroll: true });
+      } else if (restoreFocus) {
+        openBtn.focus({ preventScroll: true });
+      }
     }
-    openBtn.addEventListener("click", function () { setOpen(!body.classList.contains("nav-open")); });
-    $$("[data-nav-close]").forEach(function (el) { el.addEventListener("click", function () { setOpen(false); }); });
-    $$(".mainnav a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    function closeSubmenus(except) {
+      parents.forEach(function (li) {
+        if (li === except) return;
+        li.classList.remove("is-open");
+        $(".mainnav__link", li).setAttribute("aria-expanded", "false");
+      });
+    }
+
+    openBtn.addEventListener("click", function () { setOpen(!isOpen()); });
+    $$("[data-nav-close]").forEach(function (el) {
+      el.addEventListener("click", function () { setOpen(false, true); });
+    });
+    $$(".mainnav a").forEach(function (a) {
+      a.addEventListener("click", function () { if (isOpen()) setOpen(false); });
+    });
+
+    // Desktop-width touch screens (tablets) have no hover: first tap opens the submenu, second tap follows the link.
+    parents.forEach(function (li) {
+      var link = $(".mainnav__link", li);
+      link.setAttribute("aria-expanded", "false");
+      link.addEventListener("click", function (e) {
+        if (mobile.matches || !touch.matches) return;
+        if (!li.classList.contains("is-open")) {
+          e.preventDefault();
+          closeSubmenus(li);
+          li.classList.add("is-open");
+          link.setAttribute("aria-expanded", "true");
+        }
+      });
+      li.addEventListener("mouseenter", function () { if (!mobile.matches) link.setAttribute("aria-expanded", "true"); });
+      li.addEventListener("mouseleave", function () { if (!li.classList.contains("is-open")) link.setAttribute("aria-expanded", "false"); });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".mainnav .has-children")) closeSubmenus();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      closeSubmenus();
+      if (isOpen()) setOpen(false, true);
+    });
+
+    // Keep keyboard focus inside the open drawer.
+    nav.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !isOpen()) return;
+      var f = $$("a, button", nav);
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    function onBreakpoint() { if (!mobile.matches && isOpen()) setOpen(false); closeSubmenus(); }
+    if (mobile.addEventListener) mobile.addEventListener("change", onBreakpoint);
+    else if (mobile.addListener) mobile.addListener(onBreakpoint);
   }
 
   function initScrollChrome() {
@@ -224,7 +290,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
   }
 
