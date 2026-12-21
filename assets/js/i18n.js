@@ -90,8 +90,8 @@ window.I18N = {
     "programming.lead": "Placeholder subtitle for the programming page.",
     "programming.intro": "Placeholder introduction to your software work. Describe the languages you use and how you like to build things.",
     "programming.p_site_title": "This website",
-    "programming.p_site_text": "A multilingual static site built with plain HTML, CSS and JavaScript, with light and dark themes and no frameworks.",
-    "programming.p_site_tag": "HTML · CSS · JS",
+    "programming.p_site_text": "A multilingual personal website with light and dark themes.",
+    "programming.p_site_tag": "Web design",
     "programming.stack_title": "Tools I work with",
 
     "passions.lead": "Placeholder subtitle for the passions page.",
@@ -139,7 +139,6 @@ window.I18N = {
     "footer.nav_title": "Explore",
     "footer.contact_title": "Contact",
     "footer.follow": "Follow me",
-    "footer.built": "Designed & built with HTML, CSS & JavaScript.",
     "footer.copy": "© {year} {name}. All rights reserved.",
     "footer.location": "City, Country"
   },
@@ -235,8 +234,8 @@ window.I18N = {
     "programming.lead": "Sous titre provisoire de la page programmation.",
     "programming.intro": "Introduction provisoire à votre travail logiciel. Décrivez les langages que vous utilisez et votre façon de construire.",
     "programming.p_site_title": "Ce site web",
-    "programming.p_site_text": "Un site statique multilingue construit en HTML, CSS et JavaScript purs, avec thèmes clair et sombre et sans framework.",
-    "programming.p_site_tag": "HTML · CSS · JS",
+    "programming.p_site_text": "Un site personnel multilingue avec thèmes clair et sombre.",
+    "programming.p_site_tag": "Conception web",
     "programming.stack_title": "Outils que j’utilise",
 
     "passions.lead": "Sous titre provisoire de la page passions.",
@@ -284,7 +283,6 @@ window.I18N = {
     "footer.nav_title": "Explorer",
     "footer.contact_title": "Contact",
     "footer.follow": "Me suivre",
-    "footer.built": "Conçu et réalisé en HTML, CSS & JavaScript.",
     "footer.copy": "© {year} {name}. Tous droits réservés.",
     "footer.location": "Ville, Pays"
   },
@@ -380,8 +378,8 @@ window.I18N = {
     "programming.lead": "Platzhalter für den Untertitel der Seite Programmierung.",
     "programming.intro": "Platzhaltereinleitung zu Ihrer Softwarearbeit. Beschreiben Sie, welche Sprachen Sie nutzen und wie Sie gerne entwickeln.",
     "programming.p_site_title": "Diese Website",
-    "programming.p_site_text": "Eine mehrsprachige statische Website aus reinem HTML, CSS und JavaScript, mit hellem und dunklem Design und ohne Frameworks.",
-    "programming.p_site_tag": "HTML · CSS · JS",
+    "programming.p_site_text": "Eine mehrsprachige persönliche Website mit hellem und dunklem Design.",
+    "programming.p_site_tag": "Webdesign",
     "programming.stack_title": "Werkzeuge, mit denen ich arbeite",
 
     "passions.lead": "Platzhalter für den Untertitel der Seite Leidenschaften.",
@@ -429,7 +427,6 @@ window.I18N = {
     "footer.nav_title": "Entdecken",
     "footer.contact_title": "Kontakt",
     "footer.follow": "Folgen",
-    "footer.built": "Gestaltet und gebaut mit HTML, CSS & JavaScript.",
     "footer.copy": "© {year} {name}. Alle Rechte vorbehalten.",
     "footer.location": "Stadt, Land"
   },
@@ -525,8 +522,8 @@ window.I18N = {
     "programming.lead": "Подзаголовок-заглушка для страницы программирования.",
     "programming.intro": "Вступление-заглушка о вашей работе с программами. Опишите языки, которые вы используете, и ваш подход к разработке.",
     "programming.p_site_title": "Этот сайт",
-    "programming.p_site_text": "Многоязычный статический сайт на чистых HTML, CSS и JavaScript, со светлой и тёмной темами и без фреймворков.",
-    "programming.p_site_tag": "HTML · CSS · JS",
+    "programming.p_site_text": "Многоязычный личный сайт со светлой и тёмной темами.",
+    "programming.p_site_tag": "Веб-дизайн",
     "programming.stack_title": "Инструменты, с которыми я работаю",
 
     "passions.lead": "Подзаголовок-заглушка для страницы увлечений.",
@@ -574,7 +571,6 @@ window.I18N = {
     "footer.nav_title": "Разделы",
     "footer.contact_title": "Контакты",
     "footer.follow": "Подписаться",
-    "footer.built": "Создано на HTML, CSS и JavaScript.",
     "footer.copy": "© {year} {name}. Все права защищены.",
     "footer.location": "Город, Страна"
   }

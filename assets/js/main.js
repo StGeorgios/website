@@ -72,7 +72,7 @@
     bar.innerHTML =
       '<div class="container topbar__inner">' +
         '<a class="brand" href="index.html" aria-label="' + esc(SITE.name + " — " + t("nav.home")) + '">' +
-          '<span class="brand__mark" aria-hidden="true">' + icon("cog") + "</span>" +
+          '<img class="brand__mark" src="assets/img/brand/atom-logo.webp" alt="" width="32" height="32">' +
           '<span class="brand__name">' + esc(SITE.name) + "</span>" +
         "</a>" +
         '<nav class="mainnav" id="mainnav" aria-label="Primary">' +
@@ -128,7 +128,6 @@
       "</div>" +
       '<div class="site-footer__bottom"><div class="container site-footer__bottom-inner">' +
         "<p>" + esc(t("footer.copy", { year: new Date().getFullYear(), name: SITE.name })) + "</p>" +
-        '<p class="site-footer__built">' + esc(t("footer.built")) + "</p>" +
       "</div></div>";
 
     var top = document.createElement("button");
