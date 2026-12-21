@@ -327,8 +327,14 @@ p  { margin: 0 0 1rem; }
 .gear { position: absolute; opacity: .45; will-change: transform; color: var(--accent); }
 .gear svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-.gear--1 { width: 220px; top: -40px; right: -30px; animation: spin 28s linear infinite; }
-.gear--2 { width: 120px; top: 130px; right: 180px; animation: spin 18s linear infinite reverse; }
+/* Gears 1 and 2 mesh. Measured on the images: 42 and 19 teeth, pitch radius 0.4754 and 0.455
+   of the image width. Equal module (4.98px) gives gear 2 a width of 104px and a centre distance
+   of 104.6 + 47.3 = 151.9px. Periods follow the tooth ratio (28s x 19/42 = 12.667s). Start
+   angles put a gear-1 tooth into a gear-2 gap on the line between the centres. */
+.gear--1 { width: 220px; top: -40px; right: -30px; transform: rotate(134.57deg); animation: mesh-a 28s linear infinite; }
+.gear--2 { width: 104px; top: 109.15px; right: 149.53px; transform: rotate(299.47deg); animation: mesh-b 12.667s linear infinite; }
+@keyframes mesh-a { from { transform: rotate(134.57deg); } to { transform: rotate(494.57deg); } }
+@keyframes mesh-b { from { transform: rotate(299.47deg); } to { transform: rotate(-60.53deg); } }
 .gear--3 { width: 80px;  bottom: 30px; right: 120px; animation: spin 22s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
