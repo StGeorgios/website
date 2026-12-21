@@ -11,7 +11,7 @@ window.SITE = {
     de: { label: "Deutsch", short: "DE" }
   },
   social: [
-    { label: "LinkedIn", url: "#", icon: "linkedin" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/st-georgios/", icon: "linkedin" },
     { label: "GitHub", url: "#", icon: "github" },
     { label: "Email", url: "mailto:name@example.com", icon: "mail" }
   ],
