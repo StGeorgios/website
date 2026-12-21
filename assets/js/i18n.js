@@ -28,7 +28,7 @@ window.I18N = {
     "ph.area": "Area of work",
     "ph.when": "Year to year",
 
-    "hero.kicker": "City, Country",
+    "hero.kicker": "Switzerland",
     "hero.role": "Your professional title",
     "hero.tagline": "A short introduction goes here: one or two sentences about what you do, what drives you and what visitors will find on this site.",
     "hero.cta_work": "View my work",
@@ -50,10 +50,6 @@ window.I18N = {
     "home.cta_title": "Let’s build something",
     "home.cta_text": "Have a project, a role or an idea worth discussing? I would love to hear about it.",
     "home.cta_button": "Start a conversation",
-    "home.fact_disciplines": "Disciplines",
-    "home.fact_languages": "Languages",
-    "home.fact_base": "Based in",
-    "home.fact_base_value": "City",
 
     "about.lead": "A short line that sums you up.",
     "about.bio_title": "Who I am",
@@ -117,7 +113,7 @@ window.I18N = {
 
     "contact.lead": "Let’s talk about a project, a role, or anything in between.",
     "contact.details_title": "Details",
-    "contact.location": "City, Country",
+    "contact.location": "Switzerland",
     "contact.social_title": "Find me online",
     "contact.form_title": "Send a message",
     "contact.form_name": "Your name",
@@ -140,7 +136,7 @@ window.I18N = {
     "footer.contact_title": "Contact",
     "footer.follow": "Follow me",
     "footer.copy": "© {year} {name}. All rights reserved.",
-    "footer.location": "City, Country"
+    "footer.location": "Switzerland"
   },
 
   fr: {
@@ -172,7 +168,7 @@ window.I18N = {
     "ph.area": "Domaine d’activité",
     "ph.when": "Année à année",
 
-    "hero.kicker": "Ville, Pays",
+    "hero.kicker": "Suisse",
     "hero.role": "Votre titre professionnel",
     "hero.tagline": "Une courte introduction ici : une ou deux phrases sur ce que vous faites, ce qui vous motive et ce que les visiteurs trouveront sur ce site.",
     "hero.cta_work": "Voir mes travaux",
@@ -194,10 +190,6 @@ window.I18N = {
     "home.cta_title": "Construisons quelque chose",
     "home.cta_text": "Un projet, un poste ou une idée à discuter ? Je serais ravi d’en entendre parler.",
     "home.cta_button": "Lancer la conversation",
-    "home.fact_disciplines": "Disciplines",
-    "home.fact_languages": "Langues",
-    "home.fact_base": "Basé à",
-    "home.fact_base_value": "Ville",
 
     "about.lead": "Une courte phrase qui vous résume.",
     "about.bio_title": "Qui je suis",
@@ -261,7 +253,7 @@ window.I18N = {
 
     "contact.lead": "Parlons d’un projet, d’un poste ou de tout autre sujet.",
     "contact.details_title": "Coordonnées",
-    "contact.location": "Ville, Pays",
+    "contact.location": "Suisse",
     "contact.social_title": "Me trouver en ligne",
     "contact.form_title": "Envoyer un message",
     "contact.form_name": "Votre nom",
@@ -284,7 +276,7 @@ window.I18N = {
     "footer.contact_title": "Contact",
     "footer.follow": "Me suivre",
     "footer.copy": "© {year} {name}. Tous droits réservés.",
-    "footer.location": "Ville, Pays"
+    "footer.location": "Suisse"
   },
 
   de: {
@@ -316,7 +308,7 @@ window.I18N = {
     "ph.area": "Arbeitsbereich",
     "ph.when": "Jahr bis Jahr",
 
-    "hero.kicker": "Stadt, Land",
+    "hero.kicker": "Schweiz",
     "hero.role": "Ihre Berufsbezeichnung",
     "hero.tagline": "Hier steht eine kurze Einleitung: ein oder zwei Sätze darüber, was Sie tun, was Sie antreibt und was Besucher auf dieser Seite finden.",
     "hero.cta_work": "Meine Arbeiten",
@@ -338,10 +330,6 @@ window.I18N = {
     "home.cta_title": "Lassen Sie uns etwas bauen",
     "home.cta_text": "Haben Sie ein Projekt, eine Stelle oder eine Idee zu besprechen? Ich freue mich, davon zu hören.",
     "home.cta_button": "Gespräch beginnen",
-    "home.fact_disciplines": "Disziplinen",
-    "home.fact_languages": "Sprachen",
-    "home.fact_base": "Wohnhaft in",
-    "home.fact_base_value": "Stadt",
 
     "about.lead": "Eine kurze Zeile, die Sie zusammenfasst.",
     "about.bio_title": "Wer ich bin",
@@ -405,7 +393,7 @@ window.I18N = {
 
     "contact.lead": "Sprechen wir über ein Projekt, eine Stelle oder alles dazwischen.",
     "contact.details_title": "Angaben",
-    "contact.location": "Stadt, Land",
+    "contact.location": "Schweiz",
     "contact.social_title": "Online finden",
     "contact.form_title": "Nachricht senden",
     "contact.form_name": "Ihr Name",
@@ -428,7 +416,7 @@ window.I18N = {
     "footer.contact_title": "Kontakt",
     "footer.follow": "Folgen",
     "footer.copy": "© {year} {name}. Alle Rechte vorbehalten.",
-    "footer.location": "Stadt, Land"
+    "footer.location": "Schweiz"
   },
 
   ru: {
@@ -460,7 +448,7 @@ window.I18N = {
     "ph.area": "Направление работы",
     "ph.when": "Год по год",
 
-    "hero.kicker": "Город, Страна",
+    "hero.kicker": "Швейцария",
     "hero.role": "Ваша профессия",
     "hero.tagline": "Здесь будет краткое вступление: одно или два предложения о том, чем вы занимаетесь, что вас вдохновляет и что посетители найдут на этом сайте.",
     "hero.cta_work": "Мои работы",
@@ -482,10 +470,6 @@ window.I18N = {
     "home.cta_title": "Давайте создадим что-нибудь",
     "home.cta_text": "Есть проект, вакансия или идея для обсуждения? Буду рад услышать.",
     "home.cta_button": "Начать разговор",
-    "home.fact_disciplines": "Направления",
-    "home.fact_languages": "Языки",
-    "home.fact_base": "Живу в",
-    "home.fact_base_value": "Город",
 
     "about.lead": "Короткая фраза, которая описывает вас.",
     "about.bio_title": "Кто я",
@@ -549,7 +533,7 @@ window.I18N = {
 
     "contact.lead": "Давайте поговорим о проекте, вакансии или о чём угодно ещё.",
     "contact.details_title": "Контакты",
-    "contact.location": "Город, Страна",
+    "contact.location": "Швейцария",
     "contact.social_title": "Я в сети",
     "contact.form_title": "Отправить сообщение",
     "contact.form_name": "Ваше имя",
@@ -572,6 +556,6 @@ window.I18N = {
     "footer.contact_title": "Контакты",
     "footer.follow": "Подписаться",
     "footer.copy": "© {year} {name}. Все права защищены.",
-    "footer.location": "Город, Страна"
+    "footer.location": "Швейцария"
   }
 };

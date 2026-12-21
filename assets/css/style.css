@@ -327,14 +327,12 @@ p  { margin: 0 0 1rem; }
 .gear { position: absolute; opacity: .45; will-change: transform; color: var(--accent); }
 .gear svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-/* Gears 1 and 2 mesh. Measured on the images: 42 and 19 teeth, pitch radius 0.4754 and 0.455
-   of the image width. Equal module (4.98px) gives gear 2 a width of 104px and a centre distance
-   of 104.6 + 47.3 = 151.9px. Periods follow the tooth ratio (28s x 19/42 = 12.667s). Start
-   angles put a gear-1 tooth into a gear-2 gap on the line between the centres. */
-.gear--1 { width: 220px; top: -40px; right: -30px; transform: rotate(134.57deg); animation: mesh-a 28s linear infinite; }
-.gear--2 { width: 104px; top: 109.15px; right: 149.53px; transform: rotate(299.47deg); animation: mesh-b 12.667s linear infinite; }
-@keyframes mesh-a { from { transform: rotate(134.57deg); } to { transform: rotate(494.57deg); } }
-@keyframes mesh-b { from { transform: rotate(299.47deg); } to { transform: rotate(-60.53deg); } }
+/* Gears 1 and 2 mesh. Both images have perfectly even teeth (42 and 19), equal circular pitch
+   gives gear 2 a width of 104.88px, and the centre distance (151.25px) and start angle come from a
+   pixel-overlap simulation over a full turn. main.js turns both from one clock (angle ratio 42/19),
+   so they never drift apart; these static angles are the meshed rest position. */
+.gear--1 { width: 220px; top: -40px; right: -30px; transform: rotate(0deg); }
+.gear--2 { width: 104.88px; top: 108.31px; right: 148.56px; transform: rotate(-0.089deg); }
 .gear--3 { width: 80px;  bottom: 30px; right: 120px; animation: spin 22s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -359,10 +357,6 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
     100% { transform: translate(-92vw, -22px) rotate(2deg);  opacity: 0; }
 }
 
-/* Stat / quick facts strip under hero */
-.facts { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2.5rem; }
-.fact__num { font-family: var(--font-display); font-size: 2rem; color: var(--accent); line-height: 1; }
-.fact__label { font-size: .85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .12em; }
 
 /* ============================ 8. PAGE BANNER ============================ */
 .page-banner {
@@ -619,7 +613,6 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
 @media (max-width: 620px) {
     .grid--2, .grid--3 { grid-template-columns: 1fr; }
     .site-footer__grid { grid-template-columns: 1fr 1fr; }
-    .facts { gap: 1.2rem 2rem; }
     .hero__decor .gear--1 { width: 150px; opacity: .35; }
 }
 

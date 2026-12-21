@@ -293,6 +293,29 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  // The two hero gears mesh, so both angles come from one clock: gear 2 turns 42/19 times
+  // as fast as gear 1 (tooth counts) in the opposite direction.
+  function initGears() {
+    var g1 = $(".hero .gear--1"), g2 = $(".hero .gear--2");
+    if (!g1 || !g2 || !window.requestAnimationFrame) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var T1 = 28000, RATIO = 42 / 19, OFFSET2 = -0.089;
+    var running = true, frame = 0;
+    function frac(x) { return x - Math.floor(x); }
+    function draw(now) {
+      g1.style.transform = "rotate(" + (360 * frac(now / T1)) + "deg)";
+      g2.style.transform = "rotate(" + (OFFSET2 - 360 * frac(now * RATIO / T1)) + "deg)";
+      frame = running ? window.requestAnimationFrame(draw) : 0;
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        running = entries[0].isIntersecting;
+        if (running && !frame) frame = window.requestAnimationFrame(draw);
+      }).observe($(".hero"));
+    }
+    frame = window.requestAnimationFrame(draw);
+  }
+
   function initLightbox() {
     var items = $$(".gallery__item");
     if (!items.length) return;
@@ -390,6 +413,7 @@
   initNav();
   initScrollChrome();
   initReveal();
+  initGears();
   initLightbox();
   initContactForm();
   initDeterrents();
