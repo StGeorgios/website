@@ -12,7 +12,7 @@ window.SITE = {
   },
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/st-georgios/", icon: "linkedin" },
-    { label: "GitHub", url: "#", icon: "github" },
+    { label: "GitHub", url: "https://github.com/StGeorgios", icon: "github" },
     { label: "Email", url: "mailto:name@example.com", icon: "mail" }
   ],
   nav: [
