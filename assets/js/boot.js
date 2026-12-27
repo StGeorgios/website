@@ -2,9 +2,7 @@
   var root = document.documentElement;
   root.classList.add("js");
   try {
-    var saved = localStorage.getItem("theme");
-    var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-    root.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+    root.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
   } catch (e) {}
 
   var supported = ["en", "fr", "ru", "de"];

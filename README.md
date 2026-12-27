@@ -7,7 +7,7 @@ The site belongs to Georgios Stefanidis. Contact details, texts and images are p
 ## Features
 
 * Four languages: English (default), Français, Русский, Deutsch. The choice is set with `?lang=xx` and remembered in `localStorage`.
-* Light and dark themes, following the system preference until the visitor picks one.
+* Light and dark themes: dark by default, and the visitor's own choice is remembered in `localStorage`.
 * Shared header, navigation and footer rendered from one configuration file.
 * Responsive layout with a slide in menu on small screens, scroll reveal animations, gallery lightbox and a back to top button.
 * Contact form that validates in the browser and opens the visitor's email app with the message filled in.
