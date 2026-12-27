@@ -319,41 +319,61 @@
 
   // Georgios's own pictures are stored as shuffled tiles (see README) and put back in order on a
   // canvas here. The numbers must match the script that prepares the files.
-  function initArt() {
+  function drawArt(img, canvas, seed) {
     var TILE = 144, BLEED = 8, CELL = TILE + 2 * BLEED;
-
-    function draw(canvas) {
-      var img = new Image();
-      img.onload = function () {
-        var w = canvas.width, h = canvas.height;
-        var cols = Math.ceil(w / TILE), n = cols * Math.ceil(h / TILE);
-        var s = Number(canvas.getAttribute("data-seed"));
-        var slots = [], i, j, tmp;
-        for (i = 0; i < n; i++) slots.push(i);
-        for (i = n - 1; i > 0; i--) {
-          s = (s * 16807) % 2147483647;
-          j = s % (i + 1);
-          tmp = slots[i]; slots[i] = slots[j]; slots[j] = tmp;
-        }
-        var ctx = canvas.getContext("2d");
-        for (i = 0; i < n; i++) {
-          var x = (i % cols) * TILE, y = Math.floor(i / cols) * TILE;
-          var tw = Math.min(TILE, w - x), th = Math.min(TILE, h - y);
-          ctx.drawImage(img, (slots[i] % cols) * CELL + BLEED, Math.floor(slots[i] / cols) * CELL + BLEED, tw, th, x, y, tw, th);
-        }
-        canvas.dispatchEvent(new Event("artready"));
-      };
-      img.src = canvas.getAttribute("data-art");
+    var w = canvas.width, h = canvas.height;
+    var cols = Math.ceil(w / TILE), n = cols * Math.ceil(h / TILE);
+    var s = seed, slots = [], i, j, tmp;
+    for (i = 0; i < n; i++) slots.push(i);
+    for (i = n - 1; i > 0; i--) {
+      s = (s * 16807) % 2147483647;
+      j = s % (i + 1);
+      tmp = slots[i]; slots[i] = slots[j]; slots[j] = tmp;
     }
+    var ctx = canvas.getContext("2d");
+    for (i = 0; i < n; i++) {
+      var x = (i % cols) * TILE, y = Math.floor(i / cols) * TILE;
+      var tw = Math.min(TILE, w - x), th = Math.min(TILE, h - y);
+      ctx.drawImage(img, (slots[i] % cols) * CELL + BLEED, Math.floor(slots[i] / cols) * CELL + BLEED, tw, th, x, y, tw, th);
+    }
+  }
 
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function artSeed(canvas) { return Number(canvas.getAttribute("data-seed")); }
+
+  // The big version of a picture, fetched once: in the background, or at once when it is opened.
+  function loadFullArt(canvas) {
+    if (!canvas.fullArt) {
+      canvas.fullArt = loadImage(canvas.getAttribute("data-art"));
+      canvas.fullArt.catch(function () { canvas.fullArt = null; });
+    }
+    return canvas.fullArt;
+  }
+
+  // The page shows small versions. Once they are all there, the big ones follow one by one.
+  function initArt() {
     var items = $$("canvas[data-art]");
-    if (!("IntersectionObserver" in window)) { items.forEach(draw); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { io.unobserve(entry.target); draw(entry.target); }
-      });
-    }, { rootMargin: "400px 0px" });
-    items.forEach(function (el) { io.observe(el); });
+    if (!items.length) return;
+    var small = items.map(function (canvas) {
+      return loadImage(canvas.getAttribute("data-art").replace(/\.jpg$/, "-small.jpg")).then(function (img) {
+        drawArt(img, canvas, artSeed(canvas));
+        canvas.dispatchEvent(new Event("artready"));
+      }).catch(function () {});
+    });
+    if (navigator.connection && navigator.connection.saveData) return;
+    Promise.all(small).then(function () {
+      items.reduce(function (queue, canvas) {
+        return queue.then(function () { return loadFullArt(canvas); }).catch(function () {});
+      }, Promise.resolve());
+    });
   }
 
   function initLightbox() {
@@ -379,13 +399,23 @@
       bImg.hidden = !!art;
       bArt.hidden = !art;
       if (art) {
-        bArt.width = art.width;
-        bArt.height = art.height;
+        var size = art.getAttribute("data-full").split("x");
+        bArt.width = Number(size[0]);
+        bArt.height = Number(size[1]);
         bArt.setAttribute("aria-label", art.getAttribute("aria-label"));
         shown = art;
-        var copy = function () { if (shown === art) bArt.getContext("2d").drawImage(art, 0, 0); };
-        copy();
-        art.addEventListener("artready", copy, { once: true });
+        // The small version, enlarged, until the big one has arrived.
+        var sharp = false;
+        var preview = function () {
+          if (shown === art && !sharp) bArt.getContext("2d").drawImage(art, 0, 0, bArt.width, bArt.height);
+        };
+        preview();
+        art.addEventListener("artready", preview, { once: true });
+        loadFullArt(art).then(function (img) {
+          if (shown !== art) return;
+          sharp = true;
+          drawArt(img, bArt, artSeed(art));
+        }).catch(function () {});
       } else {
         bImg.src = src;
         bImg.alt = cap;
@@ -395,7 +425,7 @@
       body.style.overflow = "hidden";
       bClose.focus();
     }
-    function close() { box.classList.remove("is-open"); bImg.removeAttribute("src"); body.style.overflow = ""; }
+    function close() { box.classList.remove("is-open"); shown = null; bImg.removeAttribute("src"); body.style.overflow = ""; }
 
     items.forEach(function (item) {
       if (!$("img, canvas.art", item)) return;
