@@ -456,7 +456,7 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
     aspect-ratio: var(--r);
 }
 /* Own pictures: caption at the top, so it never covers the watermark at the bottom right */
-.gallery__item--art .gallery__cap { inset: 0 0 auto 0; padding-bottom: 1.6rem; background: linear-gradient(rgba(0,0,0,.8), transparent); }
+.gallery__item--art .gallery__cap { inset: 0 0 auto 0; padding-bottom: 2rem; background: linear-gradient(rgba(0,0,0,.78) 55%, transparent); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .gallery__item--tall { aspect-ratio: 3/4; }
 .gallery__item--empty { display: grid; place-items: center; cursor: default; }
 
