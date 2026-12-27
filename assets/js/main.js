@@ -143,6 +143,7 @@
   function applyContent() {
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     $$("[data-i18n-alt]").forEach(function (el) { el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+    $$("[data-i18n-label]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-label"))); });
     $$("[data-site]").forEach(function (el) { el.textContent = SITE[el.getAttribute("data-site")]; });
     $$("[data-site-href]").forEach(function (el) {
       var k = el.getAttribute("data-site-href");
@@ -316,6 +317,45 @@
     frame = window.requestAnimationFrame(draw);
   }
 
+  // Georgios's own pictures are stored as shuffled tiles (see README) and put back in order on a
+  // canvas here. The numbers must match the script that prepares the files.
+  function initArt() {
+    var TILE = 144, BLEED = 8, CELL = TILE + 2 * BLEED;
+
+    function draw(canvas) {
+      var img = new Image();
+      img.onload = function () {
+        var w = canvas.width, h = canvas.height;
+        var cols = Math.ceil(w / TILE), n = cols * Math.ceil(h / TILE);
+        var s = Number(canvas.getAttribute("data-seed"));
+        var slots = [], i, j, tmp;
+        for (i = 0; i < n; i++) slots.push(i);
+        for (i = n - 1; i > 0; i--) {
+          s = (s * 16807) % 2147483647;
+          j = s % (i + 1);
+          tmp = slots[i]; slots[i] = slots[j]; slots[j] = tmp;
+        }
+        var ctx = canvas.getContext("2d");
+        for (i = 0; i < n; i++) {
+          var x = (i % cols) * TILE, y = Math.floor(i / cols) * TILE;
+          var tw = Math.min(TILE, w - x), th = Math.min(TILE, h - y);
+          ctx.drawImage(img, (slots[i] % cols) * CELL + BLEED, Math.floor(slots[i] / cols) * CELL + BLEED, tw, th, x, y, tw, th);
+        }
+        canvas.dispatchEvent(new Event("artready"));
+      };
+      img.src = canvas.getAttribute("data-art");
+    }
+
+    var items = $$("canvas[data-art]");
+    if (!("IntersectionObserver" in window)) { items.forEach(draw); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { io.unobserve(entry.target); draw(entry.target); }
+      });
+    }, { rootMargin: "400px 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
   function initLightbox() {
     var items = $$(".gallery__item");
     if (!items.length) return;
@@ -324,18 +364,32 @@
     box.className = "lightbox";
     box.innerHTML =
       '<button class="lightbox__close" type="button" aria-label="' + esc(t("general.close")) + '">' + icon("close") + "</button>" +
-      '<figure style="margin:0"><img alt=""><figcaption class="lightbox__cap"></figcaption></figure>';
+      '<figure style="margin:0"><div class="lightbox__media"><img alt=""><canvas class="art" role="img" hidden></canvas></div><figcaption class="lightbox__cap"></figcaption></figure>';
     body.appendChild(box);
-    var bImg = $("img", box), bCap = $(".lightbox__cap", box), bClose = $(".lightbox__close", box);
+    var bImg = $("img", box), bArt = $("canvas", box), bCap = $(".lightbox__cap", box), bClose = $(".lightbox__close", box);
+    var shown = null;
 
     function open(item) {
       var img = $("img", item);
+      var art = $("canvas.art", item);
       var capEl = $(".gallery__cap", item);
       var src = item.getAttribute("data-full") || (img && img.getAttribute("src"));
-      if (!src) return;
+      if (!src && !art) return;
       var cap = (capEl && capEl.textContent.trim()) || (img && img.alt) || "";
-      bImg.src = src;
-      bImg.alt = cap;
+      bImg.hidden = !!art;
+      bArt.hidden = !art;
+      if (art) {
+        bArt.width = art.width;
+        bArt.height = art.height;
+        bArt.setAttribute("aria-label", art.getAttribute("aria-label"));
+        shown = art;
+        var copy = function () { if (shown === art) bArt.getContext("2d").drawImage(art, 0, 0); };
+        copy();
+        art.addEventListener("artready", copy, { once: true });
+      } else {
+        bImg.src = src;
+        bImg.alt = cap;
+      }
       bCap.textContent = cap;
       box.classList.add("is-open");
       body.style.overflow = "hidden";
@@ -344,7 +398,7 @@
     function close() { box.classList.remove("is-open"); bImg.removeAttribute("src"); body.style.overflow = ""; }
 
     items.forEach(function (item) {
-      if (!$("img", item)) return;
+      if (!$("img, canvas.art", item)) return;
       item.setAttribute("role", "button");
       item.setAttribute("tabindex", "0");
       item.addEventListener("click", function () { open(item); });
@@ -403,6 +457,11 @@
       im.addEventListener("dragstart", function (e) { e.preventDefault(); });
       im.setAttribute("draggable", "false");
     });
+    // The whole frame, because the picture itself sits under a transparent cover (style.css).
+    $$(".gallery__item, .lightbox__media").forEach(function (el) {
+      el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    });
   }
 
   renderHeader();
@@ -414,6 +473,7 @@
   initScrollChrome();
   initReveal();
   initGears();
+  initArt();
   initLightbox();
   initContactForm();
   initDeterrents();

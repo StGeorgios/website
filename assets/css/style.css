@@ -438,21 +438,28 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
     position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
     border: 1px solid var(--border-2); background: var(--bg-3); aspect-ratio: 4/3;
 }
-.gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t); }
-.gallery__item:hover img { transform: scale(1.06); }
+.gallery__item img, .gallery__item .art { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t); }
+.gallery__item:hover img, .gallery__item:hover .art { transform: scale(1.06); }
+/* Transparent cover: right click, long press and drag reach this instead of the picture */
+.gallery__item::after, .lightbox__media::after { content: ""; position: absolute; inset: 0; }
+.gallery__item, .lightbox__media, .art { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .gallery__cap {
     position: absolute; inset: auto 0 0 0; padding: .8rem;
     background: linear-gradient(transparent, rgba(0,0,0,.8));
     color: #fff; font-size: .82rem; opacity: 0; transform: translateY(10px); transition: opacity var(--t), transform var(--t);
 }
 .gallery__item:hover .gallery__cap, .gallery__item:focus-within .gallery__cap { opacity: 1; transform: translateY(0); }
+/* Own pictures: caption at the top, so it never covers the watermark at the bottom right */
+.gallery__item--art .gallery__cap { inset: 0 0 auto 0; padding-bottom: 1.6rem; background: linear-gradient(rgba(0,0,0,.8), transparent); }
 .gallery__item--tall { aspect-ratio: 3/4; }
 .gallery__item--empty { display: grid; place-items: center; cursor: default; }
 
 /* Lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 2rem; background: rgba(8,12,20,.92); }
 .lightbox.is-open { display: grid; }
-.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.lightbox__media { position: relative; width: fit-content; margin-inline: auto; }
+.lightbox img, .lightbox .art { display: block; max-width: 92vw; max-height: 82vh; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.lightbox [hidden] { display: none; }
 .lightbox__cap { color: #ddd; text-align: center; margin-top: 1rem; font-size: .95rem; }
 .lightbox__close { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--surface-2); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; width: 46px; height: 46px; cursor: pointer; display: grid; place-items: center; }
 .lightbox__close:hover { border-color: var(--accent); color: var(--accent); }
@@ -625,14 +632,14 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
 @media (hover: none) {
     .btn:hover, .card:hover, .social__link:hover, .to-top:hover { transform: none; }
     .card:hover { box-shadow: none; border-color: var(--border-2); }
-    .project:hover .project__media img, .gallery__item:hover img { transform: none; }
+    .project:hover .project__media img, .gallery__item:hover img, .gallery__item:hover .art { transform: none; }
     .gallery__cap { opacity: 1; transform: none; }
 }
 
 @media (max-width: 620px) {
     .to-top { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; }
     .lightbox { padding: 1rem; }
-    .lightbox img { max-width: 100%; max-height: 75vh; }
+    .lightbox img, .lightbox .art { max-width: 100%; max-height: 75vh; }
     .lightbox__close { top: .8rem; right: .8rem; }
 }
 
@@ -643,6 +650,6 @@ img.gear { height: auto; opacity: .85; filter: drop-shadow(0 8px 18px rgba(0,0,0
 }
 
 @media print {
-    .topbar, .to-top, .hero__decor, .site-footer, .nav-toggle, .lang, .theme-toggle { display: none !important; }
+    .topbar, .to-top, .hero__decor, .site-footer, .nav-toggle, .lang, .theme-toggle, .art { display: none !important; }
     body { background: #fff; color: #000; }
 }

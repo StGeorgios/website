@@ -104,6 +104,8 @@ window.I18N = {
     "drawings.digital_title": "Digital work",
     "drawings.digital_text": "Placeholder text introducing your digital pieces.",
     "drawings.archive_note": "Placeholder note about this collection.",
+    "art.unshaken_cap": "“May I stand unshaken”. Pure pencil on paper, inspired by Red Dead Redemption 2.",
+    "art.unshaken_alt": "Pencil drawing of a bearded man, with a stag in a forest behind him",
 
     "medieval.lead": "Placeholder subtitle for the medieval page.",
     "medieval.intro": "Placeholder introduction to this collection of arms, armour and studies.",
@@ -244,6 +246,8 @@ window.I18N = {
     "drawings.digital_title": "Travail numérique",
     "drawings.digital_text": "Texte provisoire présentant vos créations numériques.",
     "drawings.archive_note": "Note provisoire sur cette collection.",
+    "art.unshaken_cap": "« May I stand unshaken ». Entièrement au crayon sur papier, inspiré de Red Dead Redemption 2.",
+    "art.unshaken_alt": "Dessin au crayon d'un homme barbu, avec un cerf dans une forêt derrière lui",
 
     "medieval.lead": "Sous titre provisoire de la page médiéval.",
     "medieval.intro": "Introduction provisoire à cette collection d’armes, d’armures et d’études.",
@@ -384,6 +388,8 @@ window.I18N = {
     "drawings.digital_title": "Digitale Arbeiten",
     "drawings.digital_text": "Platzhaltertext zur Vorstellung Ihrer digitalen Werke.",
     "drawings.archive_note": "Platzhalterhinweis zu dieser Sammlung.",
+    "art.unshaken_cap": "„May I stand unshaken“. Reine Bleistiftzeichnung auf Papier, inspiriert von Red Dead Redemption 2.",
+    "art.unshaken_alt": "Bleistiftzeichnung eines bärtigen Mannes, hinter ihm ein Hirsch im Wald",
 
     "medieval.lead": "Platzhalter für den Untertitel der Seite Mittelalter.",
     "medieval.intro": "Platzhaltereinleitung zu dieser Sammlung von Waffen, Rüstungen und Studien.",
@@ -524,6 +530,8 @@ window.I18N = {
     "drawings.digital_title": "Цифровые работы",
     "drawings.digital_text": "Текст-заглушка, представляющий ваши цифровые работы.",
     "drawings.archive_note": "Примечание-заглушка об этой коллекции.",
+    "art.unshaken_cap": "«May I stand unshaken». Только карандаш и бумага, по мотивам Red Dead Redemption 2.",
+    "art.unshaken_alt": "Карандашный рисунок бородатого мужчины, позади него олень в лесу",
 
     "medieval.lead": "Подзаголовок-заглушка для страницы средневековья.",
     "medieval.intro": "Вступление-заглушка к этой коллекции оружия, доспехов и этюдов.",

@@ -25,7 +25,8 @@ assets/
   js/i18n.js           translations (same keys in every language)
   js/main.js           header and footer rendering, translations, interactions
   fonts/Florence.ttf   display font
-  img/                 favicon and the placeholder image
+  img/                 favicon, theme art and the placeholder image
+  img/art/             own drawings and photos: watermarked, web sized, shuffled
 ```
 
 ## Editing
@@ -33,6 +34,7 @@ assets/
 * **Name, email, phone, social links, menu:** `assets/js/site.js`.
 * **Texts:** `assets/js/i18n.js`. Any element with `data-i18n="key"` shows the translation for that key; the English text written in the HTML is only a fallback.
 * **Images:** replace `assets/img/placeholder.svg` references in the HTML with your own files in `assets/img/`. Gallery items open in the lightbox automatically.
+* **Own drawings and photos:** never add an original here. A script kept outside this repository shrinks a copy, drops its metadata, burns in the watermark and shuffles it into tiles; only that result goes in `assets/img/art/`. `initArt` in `main.js` puts the tiles back in order on a `<canvas class="art">`.
 * **New page:** copy an existing `.html` file, change `data-page` and `data-title` on `<body>`, then add it to `nav` in `site.js` if it should appear in the menu.
 * **CV download:** put the PDF in `assets/docs/` and replace the disabled button on `about.html` with `<a class="btn" href="assets/docs/CV.pdf" download>`.
 
